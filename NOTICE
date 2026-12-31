@@ -1,0 +1,108 @@
+Neko 0.3.5
+Copyright (c) 2026 Curtain
+
+Upstream project
+----------------
+rsko — https://github.com/mifongjvav/rsko
+Copyright (c) 2026 mifongjvav and contributors
+License: Mozilla Public License 2.0 (see LICENSE and licenses/LICENSE-rsko)
+
+Neko is a derivative of rsko. The upstream MPL-2.0 license text and the
+original copyright notice are retained in LICENSE / licenses/LICENSE-rsko.
+Neko 0.3.5 is based on the upstream rsko **dev branch v0.3.5**.
+
+Summary of Neko changes (all under MPL-2.0 unless noted)
+--------------------------------------------------------
+- Windows native support: DirectComposition transparent swapchain, DWM
+  Acrylic/Mica backdrop, borderless rounded window, Win32 clipboard,
+  OpenGL/ANGLE discovery and fallback, ShellExecuteW URL handling, GUI subsystem.
+- Embedded fonts (JetBrainsMono Nerd Font x4, Noto Sans Mono CJK SC,
+  Fira Code Regular/Bold), bundled FreeType build, Kitty default color scheme
+  plus theme presets (catppuccin-mocha, dracula, gruvbox-dark, nord,
+  tokyo-night, solarized-dark) and explicit color overrides.
+- Fastfetch 2.73.1 startup screen with Chinese labels, blue Windows flag,
+  Kitty colors and C:-drive-only disk module, plus a built-in welcome banner
+  fallback (new src/welcome.rs; used when the bundled fastfetch is absent).
+- Fully customizable keybindings adapted from Neko 0.2 (panel, command,
+  box/cube overview, new/close/next/prev tab, copy variants) on top of
+  upstream dev's keybinding engine. Neko 0.2 keys (cube, copy_alt,
+  copy_alt2) remain accepted.
+- Panel / SSH session manager overlay (default Ctrl+Shift+P) listing every
+  window's tabs and [[ssh.profiles]]; command palette (default Ctrl+Shift+K)
+  with Tab completion and help neko / setting neko / setting neko off /
+  new-tab / new-window / close-tab / happy-new-year commands.
+- First-run prompt and per-user (HKCU) Windows interception integration:
+  App Paths cmd.exe redirection, folder/background/drive "Open in Neko"
+  context menus, Win11 classic first-level context menu, AutoRun wrapper
+  (neko-autorun.cmd) with backup/chaining; --install-integration /
+  --uninstall-integration flags; NEKO_INSIDE=1 in PTYs.
+- Windows multi-window resident server/client (--server / --client /
+  --client --tab) over the neko-server named pipe; Manager owning multiple
+  windows in one process (src/app/manager.rs); cross-window Panel and global
+  overview with cross-window tab drag/tear-off.
+- Kitty Graphics Protocol support (APC extraction + handle_kitty_apc, raw
+  RGB/RGBA f=24/32, PNG f=100 via Neko's src/png.rs + libz-sys, chunked m=1,
+  query/delete) and the neko-kitty named-pipe side channel with
+  tools/neko-kitty.py (ConPTY strips APC on Windows).
+- SIMD helpers (src/simd.rs: SSE2 ESC search, SSSE3 RGB->RGBA).
+- Windows default shell cmd.exe (COMSPEC) for fast startup, configurable via
+  [shell]; Windows opacity 0.55 + acrylic + borderless defaults.
+- New Year 2027 Easter egg: command palette happy-new-year / 元旦快乐 and a
+  seasonal greeting in the welcome/fastfetch/palette/global overview around
+  2026-12-31 .. 2027-01-03 (UTC+8).
+- New Neko icon pack (deep-navy rounded tile + green "$>" + light-gray
+  "Neko |") replacing the old cat icon and upstream rsko logos for the PE
+  icon, window/taskbar icon, README and web favicon. Icons provided by the
+  project author.
+- Documentation, README (Chinese primary + English), release notes, upstream
+  dev sync matrix, commands/interception docs, icons and screenshots.
+
+Upstream dev features kept in this release
+------------------------------------------
+Native extension ABI v2 (src/extensions/*, sdk/rsko-ext, include/rsko_ext.h,
+examples/extension-*), WASM sandbox extension stubs (extensions_wasm.rs),
+WebGPU/wasm32 web sources and build scripts (not compiled in this release
+environment), image/GLSL/video backgrounds (src/app/background.rs), rsko-cli
+(src/bin/rsko-cli), man pages, bash/fish/zsh completions, links/regex
+find/animations, server/tab transfer/cube/overview/keybindings, extension
+docs (Chinese + English), desktop entry, build.rs PE icon/rsko.rc and
+AGENTS/CLAUDE guides.
+
+Fonts
+-----
+- JetBrainsMono Nerd Font (patched by Nerd Fonts): SIL Open Font License 1.1,
+  see licenses/OFL-JetBrainsMono.txt.
+- Noto Sans Mono CJK SC: SIL Open Font License 1.1, see
+  licenses/OFL-1.1-NotoCJK.txt. Copyright 2014-2021 Adobe
+  (http://www.adobe.com/), with Reserved Font Name 'Source'; Noto is a
+  trademark of Google LLC.
+- Fira Code (Regular, Bold): SIL Open Font License 1.1, see
+  licenses/OFL-FiraCode.txt. Copyright (c) 2014-2021 Nikita Prokopov.
+
+Third-party Rust crates are listed in THIRD-PARTY-LICENSES.md.
+
+Bundled fastfetch
+-----------------
+Neko bundles fastfetch 2.73.1 for Windows (fastfetch/fastfetch.exe) to draw the
+startup system-information screen. fastfetch is Copyright (c) fastfetch-cli
+contributors, licensed under the MIT License (see fastfetch/LICENSE and
+licenses/LICENSE-fastfetch). Source: https://github.com/fastfetch-cli/fastfetch
+The Chinese labels are configured by fastfetch/fastfetch.jsonc.
+fastfetch's Windows build includes Lua 5.5 (lua55.dll), Copyright (c) 1994-2025
+Lua.org, PUC-Rio, MIT License (see licenses/LICENSE-lua55).
+
+Icons
+-----
+Neko icon pack (icon.svg, icon-small.svg, icon.ico, icon-*.png, favicon-*,
+wordmark.svg/png, wordmark@2x.png, wordmark-compact.svg/png) is provided by
+the project author as original artwork under MPL-2.0. New Neko icon artwork
+is not derived from the upstream rsko logos; the old Neko 0.2 cat icon
+assets were removed and are not used.
+
+Color themes
+------------
+The Kitty default palette is from kovidgoyal/kitty (MIT). The optional
+catppuccin-mocha, dracula, gruvbox-dark, nord, tokyo-night and solarized-dark
+presets are community color schemes; see their upstream projects for details.
+One Half Dark (Son A. Pham, MIT) remains available in the upstream code path
+as a compatibility palette name.

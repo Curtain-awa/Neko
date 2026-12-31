@@ -1,0 +1,108 @@
+[package]
+name = "rsko"
+version = "0.3.5"
+edition = "2021"
+rust-version = "1.88"
+description = "A modern, GPU-accelerated terminal emulator for Wayland and Windows, written in Rust"
+license = "MPL-2.0"
+publish = false
+
+[[bin]]
+name = "rsko"
+path = "src/main.rs"
+
+[[bin]]
+name = "rsko-cli"
+path = "src/bin/rsko-cli/main.rs"
+
+[workspace]
+members = ["sdk/rsko-ext", "examples/extension-demo", "examples/extension-notify", "examples/extension-wayland-wm"]
+default-members = ["."]
+resolver = "2"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+bytemuck = { version = "1", features = ["derive"] }
+log = "0.4"
+naga = { version = "=27.0.3", features = ["glsl-in", "wgsl-out", "spv-in"] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+unicode-width = "0.2"
+vte = "0.15"
+web-time = "1"
+wgpu = { version = "=27.0.1", default-features = false, features = ["std", "vulkan", "gles", "dx12", "wgsl", "webgpu"] }
+winit = "=0.30.13"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+clap = { version = "4", features = ["derive"] }
+env_logger = "0.11"
+fontdb = "0.24"
+freetype-sys = { package = "freetype-sys-nopng", version = "0.24" }
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "gif", "bmp"] }
+libloading = "0.8"
+libz-sys = "1.1"
+png = "0.18"
+pollster = "1"
+portable-pty = "0.9"
+rustybuzz = "0.20"
+serde_json = "1"
+sha2 = "0.10"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = [
+    "BinaryType",
+    "CanvasRenderingContext2d",
+    "Clipboard",
+    "Document",
+    "Element",
+    "Event",
+    "EventTarget",
+    "HtmlCanvasElement",
+    "ImageData",
+    "MessageEvent",
+    "Navigator",
+    "TextMetrics",
+    "WebSocket",
+    "Window",
+    "console",
+] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+freetype-sys = { package = "freetype-sys-nopng", version = "0.24", features = ["bundled"] }
+wgpu-types = "=27.0.1"
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_DirectComposition",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+] }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_DataExchange",
+    "Win32_System_JobObjects",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+] }
+
+[patch.crates-io]
+portable-pty = { path = "vendor/portable-pty" }

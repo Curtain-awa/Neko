@@ -1,0 +1,246 @@
+# Neko（rsko 0.3.5）配置文件
+# 位置：Linux/macOS 为 $XDG_CONFIG_HOME/rsko/rsko.toml（默认 ~/.config/rsko/rsko.toml）
+#       Windows 为 %APPDATA%\rsko\rsko.toml
+# 所有字段都可省略，省略时使用下面的默认值。
+# 上游项目：https://github.com/mifongjvav/rsko（MPL-2.0）；Neko 分支文档见 docs/。
+
+[font]
+# 主字体（Neko 内置 JetBrainsMono Nerd Font / Noto Sans Mono CJK SC / Fira Code，
+# 无需系统安装；也可改为系统已安装的字体，例如 "Fira Code"、"Cascadia Code NF"）
+family = "JetBrainsMono Nerd Font"
+# 主字体缺字时的回退字体链（中文、Emoji、符号等）
+fallback = ["Noto Sans Mono CJK SC", "Noto Color Emoji", "Microsoft YaHei UI", "Microsoft YaHei", "SimSun", "DejaVu Sans Mono"]
+size = 14.0
+# 行高倍率（相对于字号）
+line_height = 1.3
+# 400 = Regular，700 = Bold
+weight = 400
+# 编程连字（需要字体本身支持，例如 Cascadia Code / Fira Code / JetBrains Mono）
+ligatures = true
+# 额外 OpenType 特性，例如 ["ss01", "zero"]；以 "-" 开头表示关闭，如 "-dlig"
+features = []
+# FreeType 微调模式：none | slight | normal
+# slight 在清晰度和字形保真之间取得最佳平衡（Kitty 风格）
+hinting = "slight"
+
+[window]
+title = "Neko"
+# 首次启动时的网格大小（之后由窗口实际尺寸决定）
+cols = 112
+rows = 32
+padding_x = 16.0
+padding_y = 14.0
+# 0.1 - 1.0；小于 1.0 为半透明背景（需要合成器/系统支持透明窗口）
+# 省略时：Windows 默认 0.55（配合亚克力毛玻璃），其它平台 1.0
+# opacity = 0.55
+# Windows 背景效果：acrylic（亚克力毛玻璃，默认）| mica | mica_alt | none
+# 省略时：Windows 默认 acrylic，其它平台 none；Windows 10 自动回退亚克力模糊
+# backdrop = "acrylic"
+# true = 显示系统标题栏；false = 隐藏标题栏/窗口边框（无边框模式）
+# 省略时：Windows 默认 false（无边框圆角），其它平台 true
+# decorations = false
+# 兼容 Neko 0.2 的别名：borderless = true 等价于 decorations = false
+# borderless = true
+# 可选的垂直背景渐变（两个颜色），默认关闭以保持 One Half Dark 纯色背景
+# background_gradient = ["#282c34", "#1b1f27"]
+
+[background]
+# 可选背景（One Half Dark 纯色背景之外的图片 / GLSL / 视频）。
+# kind: none | image | glsl | video
+# path 相对于本配置文件目录（支持 ~/）；glsl 可直接写 path 文件或下面的 source 内联源码。
+# 视频背景需要系统安装 ffmpeg / ffprobe（按窗口尺寸等比解码播放）。
+# 进入/切换标签页时的文字渐入与弹簧缩放动画参数（entry_zoom / entry_ms）默认已给出，
+# 类似 Hyprland 的 popin 弹簧 + 独立渐入；未配置背景时也会生效，配置背景后背景反向缩放。
+kind = "none"
+# path = "~/Pictures/background.png"
+# source = """
+# void mainImage(out vec4 color, in vec2 uv) {
+#     color = vec4(uv / iResolution.xy, 0.5 + 0.5 * sin(iTime), 1.0);
+# }
+# """
+# 裁剪/适配：cover 裁剪填满 | contain 完整显示 | stretch 拉伸 | center 原始大小 | tile 平铺
+fit = "cover"
+# 裁剪/对齐锚点（0.0 - 1.0；0.5 居中），以及额外偏移（逻辑像素）与缩放倍率
+position_x = 0.5
+position_y = 0.5
+offset_x = 0.0
+offset_y = 0.0
+scale = 1.0
+# 背景不透明度与压暗程度（0.0 - 1.0）
+opacity = 1.0
+dim = 0.0
+# 背景模糊半径（逻辑像素，0 关闭）
+blur = 0.0
+# 进入（启动/切换标签页）时背景从 entry_zoom 倍缩放到 1.0，终端文字反向从小到大
+# entry_ms = 0 可关闭此动画
+entry_zoom = 1.15
+entry_ms = 600
+# 视频是否循环播放
+loop = true
+# 为单个标签页指定背景（tab 为从 1 开始的标签页序号；未列出的标签页使用上面的默认值）
+# [[background.tabs]]
+# tab = 1
+# kind = "image"
+# path = "~/Pictures/tab1.png"
+
+[colors]
+# 内置主题：kitty（默认）、catppuccin-mocha、dracula、gruvbox-dark、nord、tokyo-night、solarized-dark
+# 下列显式颜色字段会覆盖主题中的对应项。
+theme = "kitty"
+# 所有字段可选；默认主题为 Kitty。
+# background = "#282c34"
+# foreground = "#dcdfe4"
+# cursor = "#dcdfe4"
+# cursor_text = "#282c34"
+# selection_background = "#3e4452"
+# selection_foreground = "#dcdfe4"
+# match_background = "#e5c07b"
+# match_foreground = "#282c34"
+# current_match_background = "#61afef"
+# current_match_foreground = "#282c34"
+# overlay_surface = "#323842"
+# overlay_border = "#474e5d"
+# muted = "#5d677a"
+# accent = "#61afef"
+# 自定义 ANSI 16 色调色板（顺序：black red green yellow blue magenta cyan white + bright）
+# palette = [
+#   "#1e222a", "#e06c75", "#98c379", "#e5c07b", "#61afef", "#c678dd", "#56b6c2", "#dcdfe4",
+#   "#5d677a", "#e06c75", "#98c379", "#e5c07b", "#61afef", "#c678dd", "#56b6c2", "#dcdfe4",
+# ]
+
+[cursor]
+style = "bar" # bar | block | underline（bar = Neovide 风格细竖线）
+blink = true
+# 光标闪烁/呼吸样式：expand（呼吸淡隐 + 上下缩放，默认，同 VSCode expand）
+# smooth（仅呼吸淡隐）| blink（传统硬闪）
+blink_style = "expand"
+blink_interval_ms = 600
+# Neovide 风格四角弹簧动画：平滑光标移动（duration_ms 为完整动画时长）
+smooth = true
+duration_ms = 90
+# 同行 2 格以内的短距离移动使用更快的时长
+short_duration_ms = 45
+# 光标拖尾：四角按运动方向领先/落后（Neovide 的 trail_size）
+# 0 = 四角同时到达；1 = 前角瞬间到达、后角用满 duration_ms
+trail = true
+trail_size = 0.8
+# 额外的渐隐残影个数（0 = 关闭；默认只保留 Neovide 式拉伸拖尾）
+trail_length = 0
+# 光标轻微阴影（光标颜色、替代之前的大光晕；靠近终端边缘会平滑淡出）
+glow = true
+glow_intensity = 0.35
+# Neovide 风格粒子 VFX（可多选）：railgun | torpedo | pixiedust
+vfx = ["railgun", "torpedo", "pixiedust"]
+vfx_opacity = 0.8
+vfx_particle_lifetime = 0.5
+vfx_particle_density = 0.7
+vfx_particle_speed = 10.0
+vfx_particle_phase = 1.5
+vfx_particle_curl = 1.0
+
+[scrolling]
+# 平滑滚动（滚轮、PageUp/PageDown、查找跳转）
+smooth = true
+duration_ms = 140
+# 鼠标滚轮每格滚动行数
+wheel_lines = 3.0
+
+[ui]
+# 查找栏、右键菜单、新输出文本的淡入/滑入动画
+animations = true
+fade_ms = 120
+# 新输出文本淡入（默认开启；同时需要 animations = true 且 text_fade_ms > 0）
+text_fade = true
+# 新输出文本淡入时长（毫秒；0 = 关闭；备用屏/应用内重绘不启用）
+text_fade_ms = 70
+# 在这些程序处于前台时禁用新输出文本淡入（按进程名匹配，不区分大小写；空列表关闭；默认含 cava）
+text_fade_exclude_apps = ["cava"]
+# ANSI 闪烁文本（SGR 5/6）使用平滑淡入淡出，而不是硬开/硬关（默认关闭）
+text_blink_fade = false
+# 概览（标签页切换器）样式：stack = iOS 风格堆叠卡片（默认）| cube = 3D 立方体
+# 在概览界面中按 S 或点击右上角样式按钮可临时切换
+overview_style = "stack"
+# 概览：反转鼠标水平拖动方向（立方体旋转 / 堆叠卡片滚动）
+cube_invert_x = false
+# 概览（立方体样式）：反转鼠标垂直拖动（上下倾斜）方向
+cube_invert_y = false
+# 文本阴影：普通字符为深色阴影，粗体字符使用字符自身颜色
+text_shadow = true
+# 滚动时在右侧显示一条自动淡出的滚动条
+scrollbar = true
+scrollbar_fade_ms = 650
+# 固定节奏提交帧（默认开启）：动画/平滑滚动/连续输出期间按固定帧率均匀提交，
+# 合并突发重绘，避免帧间隔一会快一会慢；关闭后按事件与 vsync 尽快提交
+# 启动欢迎屏：Windows 优先运行随附的 fastfetch（中文标签、蓝色 Windows 徽标、仅 C 盘），
+# 未附带 fastfetch 时使用内置欢迎横幅；设为 false 可关闭
+welcome = true
+frame_pacing = true
+# 固定节奏的目标帧率：15-240 的数字，或 "display" 跟随当前显示器刷新率
+# （默认 60；例如高刷屏可设 frame_rate = "display" 自动匹配，未知刷新率时回退 60Hz）
+frame_rate = 60
+
+[shell]
+# 留空则使用默认 shell：Unix 使用 $SHELL；Windows 使用 %COMSPEC%（cmd.exe，启动最快）
+# Windows 示例：program = "powershell.exe"（或 "cmd.exe" / "pwsh.exe"）
+# program = "/bin/bash"          # Linux 示例
+# program = "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"  # Windows 示例
+# args = ["-l"]
+
+[behavior]
+copy_on_select = false
+# 粗体时把 ANSI 0-7 调色板提亮为 8-15
+bold_brightens = false
+# 允许应用通过 OSC 52 读写系统剪贴板
+osc52 = true
+# Ctrl + 单击（或 open_link 快捷键）打开链接/路径
+open_urls = true
+# 点击链接/路径的模式：ctrl = Ctrl+单击打开（默认）；direct = 直接单击打开（Shift+单击仍可选中/拖选）
+link_click = "ctrl"
+
+[keybindings]
+# 快捷键风格：
+# linux（默认）：传统终端习惯，Ctrl+C 始终发送中断；复制使用 copy 中配置的按键
+# windows：选中文本时 Ctrl+C 复制选区；未选中时 Ctrl+C 仍发送中断 (SIGINT)
+style = "linux"
+# 每个动作可绑定一个按键字符串，或多个按键的数组；"" 或 [] 表示禁用。
+# 修饰键：Ctrl/Shift/Alt/Super（也接受 Control/Option/Meta/Win/Cmd）。
+# 键名：字母/数字/符号、F1-F24、Left/Right/Up/Down、Home/End、PageUp/PageDown、
+#       Insert/Delete/Backspace/Tab/Enter/Escape/Space、ContextMenu(Menu)、PrintScreen、Pause。
+# Neko：面板 / SSH 管理器（默认 Ctrl+Shift+P）、命令面板（默认 Ctrl+Shift+K）
+panel = "Ctrl+Shift+P"
+command = "Ctrl+Shift+K"
+# 概览切换器（Neko 0.2 的 cube 字段仍可作为 overview 的别名）
+overview = ["Ctrl+Shift+H", "Ctrl+Shift+O"]
+# 标签页：新建 / 关闭 / 下一个 / 上一个（同时保留 Neko 0.2 的 Ctrl+Tab 习惯）
+new_tab = "Ctrl+Shift+T"
+close_tab = "Ctrl+Shift+W"
+next_tab = ["Ctrl+Tab", "Ctrl+Shift+Right"]
+prev_tab = ["Ctrl+Shift+Tab", "Ctrl+Shift+Left"]
+# 复制选区：主快捷键 + 备用（兼容 Neko 0.2 的 copy_alt / copy_alt2 字段）
+copy = ["Ctrl+Shift+C", "Ctrl+Shift+Insert", "Ctrl+Insert"]
+# copy_alt = "Ctrl+Shift+Insert"   # 兼容旧配置，会并入 copy
+# copy_alt2 = "Ctrl+Insert"        # 兼容旧配置，会并入 copy
+paste = "Ctrl+Shift+V"
+select_all = "Ctrl+Shift+A"
+open_link = "Ctrl+Shift+U"
+# Ctrl+Shift+P 现为 Panel；复制路径改为 Ctrl+Shift+Alt+P（右键菜单仍提供“复制路径/链接”）
+copy_path = "Ctrl+Shift+Alt+P"
+copy_output = "Ctrl+Shift+X"
+find = "Ctrl+Shift+F"
+menu = ["Shift+F10", "ContextMenu"]
+page_up = "Shift+PageUp"
+page_down = "Shift+PageDown"
+scroll_top = "Ctrl+Shift+Home"
+scroll_bottom = "Ctrl+Shift+End"
+prompt_prev = "Ctrl+Shift+Up"
+prompt_next = "Ctrl+Shift+Down"
+command_prev = "Ctrl+Shift+PageUp"
+command_next = "Ctrl+Shift+PageDown"
+
+# SSH 会话（Panel 面板内选择后按 Enter 打开新标签并连接）
+# [[ssh.profiles]]
+# name = "我的服务器"
+# host = "example.com"
+# user = "curtain"
+# port = 22
+# identity = "C:/Users/you/.ssh/id_ed25519"
